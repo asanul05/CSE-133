@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Zamboanga City OSCA</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/stats-card.js"></script>
+</head>
+<body class="bg-gray-50">
+    <custom-sidebar></custom-sidebar>
+    <div class="content-wrapper ml-[250px] px-4 py-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-blue-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-blue-100 p-4 rounded-full mr-6">
+                        <i data-feather="users" class="text-blue-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold text-blue-800">2,847</h3>
+                        <p class="text-m font-bold text-gray-600">Total Registered Seniors</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-green-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-green-100 p-4 rounded-full mr-6">
+                        <i data-feather="gift" class="text-green-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold text-green-800">1,234</h3>
+                        <p class="text-m font-bold text-gray-600">Active Benefits Receiptants</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-yellow-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-yellow-100 p-4 rounded-full mr-6">
+                        <i data-feather="credit-card" class="text-yellow-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold text-blue-800">47</h3>
+                        <p class="text-m font-bold text-gray-600">Pending Verification</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-red-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-red-100 p-4 rounded-full mr-6">
+                        <i data-feather="alert-triangle" class="text-red-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold text-blue-800">2,847</h3>
+                        <p class="text-m font-bold text-gray-600">Overdue Cases</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-purple-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-purple-100 p-4 rounded-full mr-6">
+                        <i data-feather="users" class="text-purple-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold text-blue-800">2,847</h3>
+                        <p class="text-m font-bold text-gray-600">Active Services Cases</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-bold mb-4 text-gray-700">Senior Registration Trend (Last 7 Days)</h2>
+                <div class="h-64">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Recent Activities</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 border-b">
+                        <i data-feather="user" class="text-blue-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">New senior registered: Maria Santos</p>
+                            <p class="text-sm text-gray-500 mt-1">2 minutes ago</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">Review</a>
+                    </div>
+                    
+                    <div class="flex items-start p-4 border-b">
+                        <i data-feather="check" class="text-green-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">Benefits approved for Juan Dela Cruz</p>
+                            <p class="text-sm text-gray-500 mt-1">15 minutes ago</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">Review</a>
+                    </div>
+                    
+                    <div class="flex items-start p-4">
+                        <i data-feather="bell" class="text-yellow-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">ID Renewal Reminder: Pedro Garcia</p>
+                            <p class="text-sm text-gray-500 mt-1">5hrs ago</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="space-y-6 mt-6">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Barangay Overview</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 border-b">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-green-500 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">Barangay Sta. Maria</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">342 Seniors</a>
+                    </div>
+                    <div class="flex items-start p-4 border-b">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-green-500 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">Barangay San Jose</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">289 Seniors</a>
+                    </div>
+                    <div class="flex items-start p-4">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-yellow-300 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">Barangay Poblacion</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">201 Seniors</a>
+                    </div>
+                    <div class="flex items-start p-4 border-b">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-green-500 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">Barangay River Side</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">156 Seniors</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Service Delivery</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 border-b">
+                        <div class="flex-1">
+                            <p class="font-medium">Healthcare Services</p>
+                        </div>
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">89</span>
+                    </div>
+                    <div class="flex items-start p-4 border-b">
+                        <div class="flex-1">
+                            <p class="font-medium">Financial Assistance</p>
+                        </div>
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">45</span>
+                    </div>
+                    <div class="flex items-start p-4">
+                        <div class="flex-1">
+                            <p class="font-medium">Social Services</p>
+                        </div>
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">32</span>
+                    </div>
+                    <div class="flex items-start p-4 border-b">
+                        <div class="flex-1">
+                            <p class="font-medium">Legal Aid</p>
+                        </div>
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">12</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Social Worker Performance</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 border-b">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-green-500 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">Maria Rodriquez</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">24 cases</a>
+                    </div>
+                    <div class="flex items-start p-4 border-b">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-green-500 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">John Santos</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">19 cases</a>
+                    </div>
+                    <div class="flex items-start p-4 border-b">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-yellow-300 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">Ana Garcia</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">15 cases</a>
+                    </div>
+                    <div class="flex items-start p-4 border-b">
+                        <span class="w-3 h-3 mr-3 rounded-full bg-green-500 inline-block flex-shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="font-medium">Carlos Lopez</p>
+                        </div>
+                        <a href="#" class="text-500 hover:underline">12 cases</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Line Chart
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'New registrations',
+                        data: [12, 19, 15, 22, 18, 10, 7],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        });
+    </script>
+    
+    <script src="js/sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamboanga City OSCA Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50">
+    <custom-sidebar></custom-sidebar>
+    <div class="content-wrapper ml-[250px] px-4 py-8">
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Zamboanga City OSCA Dashboard</h1>
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-blue-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-blue-100 p-4 rounded-full mr-6">
+                        <i data-feather="users" class="text-blue-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Registered Senior in Your Field</p>
+                        <h3 class="text-3xl font-bold text-gray-800">230</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-green-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-green-100 p-4 rounded-full mr-6">
+                        <i data-feather="clock" class="text-green-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Pending for OSCA</p>
+                        <h3 class="text-3xl font-bold text-gray-800">12</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-yellow-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-yellow-100 p-4 rounded-full mr-6">
+                        <i data-feather="credit-card" class="text-yellow-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">ID Received</p>
+                        <h3 class="text-3xl font-bold text-gray-800">47</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow flex items-center">
+                <div class="w-1 h-full rounded-l-lg bg-red-500 mr-4"></div>
+                <div class="flex items-center">
+                    <div class="bg-red-100 p-4 rounded-full mr-6">
+                        <i data-feather="gift" class="text-red-500 w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Released to Seniors</p>
+                        <h3 class="text-3xl font-bold text-gray-800">67</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <script src="js/sidebar.js"></script>
+
+        <!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Senior Distribution by Barangay</h2>
+                <div class="h-64">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Age Group Distribution</h2>
+                <div class="h-64">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notifications and Activities -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Notifications From OSCA</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 border-b">
+                        <i data-feather="printer" class="text-blue-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">Printing Batch for October 10 Ready for pickup</p>
+                            <p class="text-sm text-gray-500 mt-1">Today, 9:30 AM</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">Review</a>
+                    </div>
+                    
+                    <div class="flex items-start p-4 border-b">
+                        <i data-feather="alert-triangle" class="text-yellow-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">Registration incomplete - requires valid ID upload</p>
+                            <p class="text-sm text-gray-500 mt-1">Yesterday, 2:45 PM</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">View Details</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Recent Activities</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 border-b">
+                        <i data-feather="bell" class="text-purple-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">Printing Batch for October 10 ready for pickup</p>
+                            <p class="text-sm text-gray-500 mt-1">Today, 9:30 AM</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">Review</a>
+                    </div>
+                    
+                    <div class="flex items-start p-4 border-b">
+                        <i data-feather="plus" class="text-green-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">You have 3 Draft Application</p>
+                            <p class="text-sm text-gray-500 mt-1">2hrs ago</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">Review</a>
+                    </div>
+                    
+                    <div class="flex items-start p-4">
+                        <i data-feather="check" class="text-green-500 mr-3"></i>
+                        <div class="flex-1">
+                            <p class="font-medium">ID Renewal Completed: Lila Gomez</p>
+                            <p class="text-sm text-gray-500 mt-1">5hrs ago</p>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Pie Chart
+            const pieCtx = document.getElementById('pieChart').getContext('2d');
+            new Chart(pieCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Tetuan', 'Tugbungan', 'Baluno', 'Ayala', 'Recodo'],
+                    datasets: [{
+                        data: [45, 30, 25, 20, 15],
+                        backgroundColor: [
+                            '#3B82F6',
+                            '#10B981',
+                            '#F59E0B',
+                            '#8B5CF6',
+                            '#EC4899'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+            
+            // Bar Chart
+            const barCtx = document.getElementById('barChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['70-79', '80-89', '90-99', '100+'],
+                    datasets: [{
+                        label: 'Number of Seniors',
+                        data: [120, 75, 25, 10],
+                        backgroundColor: '#3B82F6',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
